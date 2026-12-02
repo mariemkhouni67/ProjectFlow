@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Chef de projet" as PM
+actor "Administrateur" as Admin
+actor "Employé" as Emp
+
+rectangle "Module : Gérer les projets" {
+  usecase "S'authentifier" as UC_Auth
+  usecase "Consulter la liste des projets" as UC_List
+  usecase "Consulter les détails d'un projet" as UC_Details
+  usecase "Créer un projet" as UC_Create
+  usecase "Modifier un projet" as UC_Update
+  usecase "Supprimer un projet" as UC_Delete
+
+  usecase "Vérifier l'unicité du nom" as UC_UniqueName
+  usecase "Valider les dates (fin >= début)" as UC_ValidateDates
+  usecase "Vérifier cohérence dates des tâches" as UC_TaskDates
+  usecase "Vérifier absence de tâches associées" as UC_NoTasks
+  usecase "Recalculer statut projet automatiquement" as UC_CalcStatus
+  usecase "Rechercher et filtrer par statut" as UC_Filter
+}
+
+PM --> UC_List
+PM --> UC_Details
+PM --> UC_Create
+PM --> UC_Update
+PM --> UC_Delete
+
+Admin --> UC_List
+Admin --> UC_Details
+
+Emp --> UC_List
+Emp --> UC_Details
+
+UC_List ..> UC_Auth : <<include>>
+UC_Details ..> UC_Auth : <<include>>
+UC_Create ..> UC_Auth : <<include>>
+UC_Update ..> UC_Auth : <<include>>
+UC_Delete ..> UC_Auth : <<include>>
+
+UC_Create ..> UC_UniqueName : <<include>>
+UC_Create ..> UC_ValidateDates : <<include>>
+
+UC_Update ..> UC_UniqueName : <<include>>
+UC_Update ..> UC_ValidateDates : <<include>>
+UC_Update ..> UC_TaskDates : <<include>>
+UC_Update ..> UC_CalcStatus : <<include>>
+
+UC_Delete ..> UC_NoTasks : <<include>>
+
+UC_Filter ..> UC_List : <<extend>>
+@enduml

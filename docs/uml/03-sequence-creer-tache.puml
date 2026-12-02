@@ -1,0 +1,51 @@
+@startuml
+autonumber
+actor "Chef de projet" as PM
+boundary "Interface React\n(TaskModal)" as UI
+control "Contrôleur Backend\n(taskController)" as Ctrl
+entity "Service Métier\n(projectStatusService)" as Service
+database "Base de données\n(Prisma / SQLite)" as DB
+
+PM -> UI : Cliquer sur "Nouvelle tâche" et saisir les champs\n(titre, description, projet, priorité, échéance, employé optionnel)
+UI -> UI : Valider champs requis et bornes de date côté client
+UI -> Ctrl : POST /api/tasks (JWT + payload JSON)
+
+Ctrl -> Ctrl : Vérifier rôle PROJECT_MANAGER (middleware RBAC)
+Ctrl -> DB : Rechercher le projet parent (projectId)
+DB --> Ctrl : Projet trouvé ou null
+
+alt Projet introuvable ou n'appartient pas au Chef de projet
+  Ctrl --> UI : HTTP 403 / 404 (Erreur d'autorisation ou projet introuvable)
+  UI --> PM : Afficher message d'erreur explicite
+else Projet valide
+  Ctrl -> Service : validateTaskDueDate(dueDate, project.startDate, project.endDate)
+  Service --> Ctrl : Résultat validation
+
+  alt Échéance hors période du projet ou champs invalides
+    Ctrl --> UI : HTTP 400 (Date d'échéance incohérente / données invalides)
+    UI --> PM : Afficher message d'erreur de validation
+  else Échéance et données valides
+    opt Employé assigné fourni (assignedToId != null)
+      Ctrl -> DB : Vérifier existence employé actif (role = EMPLOYEE, isActive = true)
+      DB --> Ctrl : Employé valide ou null
+    end
+
+    alt Employé inexistant ou désactivé
+      Ctrl --> UI : HTTP 400 (Employé invalide ou inactif)
+      UI --> PM : Afficher erreur d'affectation
+    else Création transactionnelle autorisée
+      Ctrl -> DB : Créer la tâche (Task.create)
+      DB --> Ctrl : Tâche enregistrée
+      opt Employé assigné
+        Ctrl -> Service : syncProjectMember(projectId, assignedToId)
+        Service -> DB : Ajouter employé aux membres du projet
+      end
+      Ctrl -> Service : recalculateProjectStatus(projectId)
+      Service -> DB : Lire tâches du projet & mettre à jour Project.status
+      DB --> Service : Statut projet recalculé
+      Ctrl --> UI : HTTP 201 Created (tâche + statut projet actualisé)
+      UI --> PM : Fermer modale, actualiser la liste et afficher notification de succès
+    end
+  end
+end
+@enduml

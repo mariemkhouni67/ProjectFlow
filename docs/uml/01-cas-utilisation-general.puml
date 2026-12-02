@@ -1,0 +1,72 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Administrateur" as Admin
+actor "Chef de projet" as PM
+actor "Employé" as Emp
+
+rectangle "Système ProjectFlow" {
+  usecase "S'authentifier" as UC_Auth
+  usecase "Se déconnecter" as UC_Logout
+  usecase "Gérer son profil et mot de passe" as UC_Profile
+
+  usecase "Gérer les utilisateurs et rôles" as UC_Users
+  usecase "Activer / Désactiver un compte" as UC_ToggleUser
+  usecase "Gérer les employés" as UC_Employees
+  usecase "Consulter les statistiques globales" as UC_GlobalStats
+
+  usecase "Gérer les projets" as UC_ManageProjects
+  usecase "Consulter les projets" as UC_ViewProjects
+  usecase "Gérer les tâches" as UC_ManageTasks
+  usecase "Assigner une tâche à un employé" as UC_AssignTask
+  usecase "Rechercher, filtrer et trier les tâches" as UC_FilterTasks
+
+  usecase "Consulter les projets assignés" as UC_EmpProjects
+  usecase "Consulter ses tâches assignées" as UC_EmpTasks
+  usecase "Modifier le statut de sa tâche" as UC_EmpStatus
+  usecase "Consulter le tableau de bord" as UC_Dashboard
+}
+
+' Administrateur
+Admin --> UC_Auth
+Admin --> UC_Logout
+Admin --> UC_Profile
+Admin --> UC_Users
+Admin --> UC_Employees
+Admin --> UC_ViewProjects
+Admin --> UC_GlobalStats
+Admin --> UC_FilterTasks
+
+UC_Users ..> UC_ToggleUser : <<extend>>
+
+' Chef de projet
+PM --> UC_Auth
+PM --> UC_Logout
+PM --> UC_Profile
+PM --> UC_ManageProjects
+PM --> UC_ManageTasks
+PM --> UC_AssignTask
+PM --> UC_FilterTasks
+PM --> UC_Dashboard
+
+' Employé
+Emp --> UC_Auth
+Emp --> UC_Logout
+Emp --> UC_Profile
+Emp --> UC_EmpProjects
+Emp --> UC_EmpTasks
+Emp --> UC_EmpStatus
+Emp --> UC_Dashboard
+
+' Inclusions d'authentification
+UC_Users ..> UC_Auth : <<include>>
+UC_Employees ..> UC_Auth : <<include>>
+UC_ManageProjects ..> UC_Auth : <<include>>
+UC_ManageTasks ..> UC_Auth : <<include>>
+UC_EmpProjects ..> UC_Auth : <<include>>
+UC_EmpTasks ..> UC_Auth : <<include>>
+UC_EmpStatus ..> UC_Auth : <<include>>
+UC_GlobalStats ..> UC_Auth : <<include>>
+@enduml

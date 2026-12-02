@@ -1,0 +1,137 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum Role {
+  ADMIN
+  PROJECT_MANAGER
+  EMPLOYEE
+}
+
+enum ProjectStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum TaskStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum LogAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  ASSIGN
+  STATUS_CHANGE
+}
+
+enum EntityType {
+  USER
+  EMPLOYEE
+  PROJECT
+  TASK
+  AUTH
+}
+
+class User {
+  +id : Int
+  +fullName : String
+  +email : String <<unique>>
+  +password : String
+  +role : Role
+  +isActive : Boolean
+  +createdAt : DateTime
+  +updatedAt : DateTime
+  --
+  +login(email, password) : Token
+  +updateProfile(fullName, phone) : User
+  +changePassword(oldPwd, newPwd) : void
+}
+
+class Employee {
+  +id : Int
+  +userId : Int <<unique>>
+  +phone : String
+  +jobTitle : String
+  +department : String
+  +hireDate : DateTime
+  +createdAt : DateTime
+  +updatedAt : DateTime
+  --
+  +canBeDeleted() : Boolean
+  +getWorkloadStats() : TaskStats
+}
+
+class Project {
+  +id : Int
+  +name : String <<unique>>
+  +description : String
+  +startDate : DateTime
+  +endDate : DateTime
+  +status : ProjectStatus
+  +createdById : Int
+  +createdAt : DateTime
+  +updatedAt : DateTime
+  --
+  +computeStatus() : ProjectStatus
+  +calculateProgress() : Int
+  +canBeDeleted() : Boolean
+}
+
+class ProjectMember {
+  +id : Int
+  +projectId : Int
+  +employeeId : Int
+  +joinedAt : DateTime
+}
+
+class Task {
+  +id : Int
+  +title : String
+  +description : String
+  +status : TaskStatus
+  +priority : TaskPriority
+  +dueDate : DateTime
+  +completedAt : DateTime
+  +projectId : Int
+  +assignedToId : Int
+  +createdAt : DateTime
+  +updatedAt : DateTime
+  --
+  +validateDueDate(startDate, endDate) : Boolean
+  +updateStatus(status) : Task
+  +isOverdue() : Boolean
+}
+
+class ActivityLog {
+  +id : Int
+  +actorId : Int
+  +actorName : String
+  +action : LogAction
+  +entityType : EntityType
+  +entityId : Int
+  +projectId : Int
+  +description : String
+  +oldValues : String
+  +newValues : String
+  +createdAt : DateTime
+}
+
+User "1" -- "0..1" Employee : possède profil >
+User "0..1" -- "0..*" Project : dirige (createdBy) >
+Project "1" -- "0..*" ProjectMember : regroupe >
+Employee "1" -- "0..*" ProjectMember : participe >
+Project "1" *-- "0..*" Task : contient >
+User "0..1" -- "0..*" Task : est assigné à >
+User "0..1" -- "0..*" ActivityLog : déclenche >
+@enduml

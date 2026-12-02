@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 720" width="1040" height="720" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1040" height="720" fill="#f8fafc"/>
+  <text x="520" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Diagramme de Classes du Système — ProjectFlow</text>
+
+  <!-- User -->
+  <rect x="35" y="65" width="255" height="225" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="35" y="65" width="255" height="32" rx="8" fill="#eff6ff" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="162" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">User</text>
+  <g font-size="11" fill="#0f172a">
+    <text x="48" y="116">+ id : Int</text>
+    <text x="48" y="133">+ fullName : String</text>
+    <text x="48" y="150">+ email : String {unique}</text>
+    <text x="48" y="167">+ password : String</text>
+    <text x="48" y="184">+ role : Role</text>
+    <text x="48" y="201">+ isActive : Boolean</text>
+    <text x="48" y="218">+ createdAt / updatedAt</text>
+  </g>
+  <line x1="35" y1="229" x2="290" y2="229" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g font-size="10.5" fill="#334155">
+    <text x="48" y="248">+ login(email, password) : Token</text>
+    <text x="48" y="264">+ updateProfile(fullName, phone)</text>
+    <text x="48" y="280">+ changePassword(old, new)</text>
+  </g>
+
+  <!-- Employee -->
+  <rect x="35" y="365" width="255" height="190" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="35" y="365" width="255" height="32" rx="8" fill="#ecfdf5" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="162" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Employee</text>
+  <g font-size="11" fill="#0f172a">
+    <text x="48" y="416">+ id : Int</text>
+    <text x="48" y="433">+ userId : Int {FK, unique}</text>
+    <text x="48" y="450">+ phone : String?</text>
+    <text x="48" y="467">+ jobTitle : String?</text>
+    <text x="48" y="484">+ department : String?</text>
+    <text x="48" y="501">+ hireDate : DateTime</text>
+  </g>
+  <line x1="35" y1="512" x2="290" y2="512" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g font-size="10.5" fill="#334155">
+    <text x="48" y="530">+ canBeDeleted() : Boolean</text>
+    <text x="48" y="546">+ getWorkloadStats() : TaskStats</text>
+  </g>
+
+  <!-- Project -->
+  <rect x="405" y="65" width="265" height="225" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="405" y="65" width="265" height="32" rx="8" fill="#eef2ff" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="537" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#3730a3">Project</text>
+  <g font-size="11" fill="#0f172a">
+    <text x="418" y="116">+ id : Int</text>
+    <text x="418" y="133">+ name : String {unique}</text>
+    <text x="418" y="150">+ description : String?</text>
+    <text x="418" y="167">+ startDate : DateTime</text>
+    <text x="418" y="184">+ endDate : DateTime</text>
+    <text x="418" y="201">+ status : ProjectStatus</text>
+    <text x="418" y="218">+ createdById : Int? {FK}</text>
+  </g>
+  <line x1="405" y1="229" x2="670" y2="229" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g font-size="10.5" fill="#334155">
+    <text x="418" y="248">+ computeStatus() : ProjectStatus</text>
+    <text x="418" y="264">+ calculateProgress() : Int</text>
+    <text x="418" y="280">+ canBeDeleted() : Boolean</text>
+  </g>
+
+  <!-- ProjectMember -->
+  <rect x="35" y="595" width="255" height="102" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="35" y="595" width="255" height="30" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="162" y="615" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">ProjectMember</text>
+  <g font-size="11" fill="#0f172a">
+    <text x="48" y="643">+ id : Int</text>
+    <text x="48" y="660">+ projectId : Int {FK, unique(p,e)}</text>
+    <text x="48" y="677">+ employeeId : Int {FK} | joinedAt</text>
+  </g>
+
+  <!-- Task -->
+  <rect x="405" y="365" width="265" height="235" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="405" y="365" width="265" height="32" rx="8" fill="#fffbeb" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="537" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Task</text>
+  <g font-size="11" fill="#0f172a">
+    <text x="418" y="416">+ id : Int</text>
+    <text x="418" y="433">+ title : String</text>
+    <text x="418" y="450">+ description : String?</text>
+    <text x="418" y="467">+ status : TaskStatus</text>
+    <text x="418" y="484">+ priority : TaskPriority</text>
+    <text x="418" y="501">+ dueDate : DateTime</text>
+    <text x="418" y="518">+ projectId : Int {FK}</text>
+    <text x="418" y="535">+ assignedToId : Int? {FK}</text>
+  </g>
+  <line x1="405" y1="546" x2="670" y2="546" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g font-size="10.5" fill="#334155">
+    <text x="418" y="565">+ validateDueDate(start, end)</text>
+    <text x="418" y="582">+ updateStatus(status) : Task</text>
+  </g>
+
+  <!-- ActivityLog -->
+  <rect x="755" y="65" width="250" height="260" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="755" y="65" width="250" height="32" rx="8" fill="#fef2f2" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="880" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">ActivityLog</text>
+  <g font-size="11" fill="#0f172a">
+    <text x="768" y="116">+ id : Int</text>
+    <text x="768" y="133">+ actorId : Int? {FK}</text>
+    <text x="768" y="150">+ actorName : String?</text>
+    <text x="768" y="167">+ action : LogAction</text>
+    <text x="768" y="184">+ entityType : EntityType</text>
+    <text x="768" y="201">+ entityId : Int?</text>
+    <text x="768" y="218">+ projectId : Int?</text>
+    <text x="768" y="235">+ description : String</text>
+    <text x="768" y="252">+ oldValues : String? (JSON)</text>
+    <text x="768" y="269">+ newValues : String? (JSON)</text>
+    <text x="768" y="286">+ createdAt : DateTime</text>
+  </g>
+  <line x1="755" y1="296" x2="1005" y2="296" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="768" y="314" font-size="10.5" fill="#334155">+ recordActivity(payload, tx)</text>
+
+  <!-- Enums -->
+  <rect x="755" y="365" width="250" height="235" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="755" y="365" width="250" height="30" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="880" y="385" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Énumérations canoniques</text>
+  <g font-size="10.5" fill="#0f172a">
+    <text x="768" y="415" font-weight="700">Role :</text>
+    <text x="774" y="431">ADMIN | PROJECT_MANAGER | EMPLOYEE</text>
+    <text x="768" y="458" font-weight="700">ProjectStatus / TaskStatus :</text>
+    <text x="774" y="474">NOT_STARTED | IN_PROGRESS | COMPLETED</text>
+    <text x="768" y="501" font-weight="700">TaskPriority :</text>
+    <text x="774" y="517">LOW | MEDIUM | HIGH</text>
+    <text x="768" y="544" font-weight="700">LogAction :</text>
+    <text x="774" y="560">CREATE | UPDATE | DELETE | LOGIN</text>
+    <text x="774" y="576">LOGOUT | ASSIGN | STATUS_CHANGE</text>
+  </g>
+
+  <!-- Relations -->
+  <!-- User - Employee -->
+  <line x1="162" y1="290" x2="162" y2="365" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="170" y="310" font-size="11" font-weight="700">1</text>
+  <text x="170" y="356" font-size="11" font-weight="700">0..1</text>
+
+  <!-- Employee - ProjectMember -->
+  <line x1="162" y1="555" x2="162" y2="595" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="170" y="570" font-size="11" font-weight="700">1</text>
+  <text x="170" y="588" font-size="11" font-weight="700">0..*</text>
+
+  <!-- Project - ProjectMember -->
+  <polyline points="405,275 340,275 340,645 290,645" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="385" y="268" font-size="11" font-weight="700">1</text>
+  <text x="298" y="638" font-size="11" font-weight="700">0..*</text>
+
+  <!-- User - Project -->
+  <line x1="290" y1="145" x2="405" y2="145" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="298" y="138" font-size="11" font-weight="700">0..1</text>
+  <text x="382" y="138" font-size="11" font-weight="700">0..*</text>
+
+  <!-- Project - Task -->
+  <line x1="537" y1="290" x2="537" y2="365" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="537,290 531,300 537,310 543,300" fill="#1e293b"/>
+  <text x="548" y="310" font-size="11" font-weight="700">1</text>
+  <text x="548" y="356" font-size="11" font-weight="700">0..*</text>
+
+  <!-- User - Task -->
+  <polyline points="290,250 325,250 325,470 405,470" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="298" y="242" font-size="11" font-weight="700">0..1</text>
+  <text x="382" y="462" font-size="11" font-weight="700">0..*</text>
+
+  <!-- User - ActivityLog -->
+  <polyline points="290,90 715,90 715,125 755,125" fill="none" stroke="#991b1b" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="298" y="84" font-size="11" font-weight="700" fill="#991b1b">0..1</text>
+  <text x="732" y="118" font-size="11" font-weight="700" fill="#991b1b">0..*</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="960" height="600" fill="#f8fafc"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Cas d'Utilisation Détaillé : Gérer les projets</text>
+
+  <rect x="200" y="55" width="560" height="520" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="480" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Module : Gérer les projets</text>
+
+  <!-- Chef de projet -->
+  <circle cx="90" cy="260" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="90" y1="274" x2="90" y2="315" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="65" y1="290" x2="115" y2="290" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="90" y1="315" x2="70" y2="343" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="90" y1="315" x2="110" y2="343" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="90" y="363" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Chef de projet</text>
+
+  <!-- Admin & Employé -->
+  <circle cx="870" cy="150" r="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="870" y1="164" x2="870" y2="205" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="845" y1="180" x2="895" y2="180" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="870" y1="205" x2="850" y2="233" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="870" y1="205" x2="890" y2="233" stroke="#6d28d9" stroke-width="2"/>
+  <text x="870" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Administrateur</text>
+
+  <circle cx="870" cy="360" r="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <line x1="870" y1="374" x2="870" y2="415" stroke="#047857" stroke-width="2"/>
+  <line x1="845" y1="390" x2="895" y2="390" stroke="#047857" stroke-width="2"/>
+  <line x1="870" y1="415" x2="850" y2="443" stroke="#047857" stroke-width="2"/>
+  <line x1="870" y1="415" x2="890" y2="443" stroke="#047857" stroke-width="2"/>
+  <text x="870" y="463" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Employé</text>
+
+  <!-- Primary UCs -->
+  <g fill="#f8fafc" stroke="#2563eb" stroke-width="1.6">
+    <ellipse cx="340" cy="135" rx="115" ry="22"/>
+    <ellipse cx="340" cy="215" rx="115" ry="22"/>
+    <ellipse cx="340" cy="305" rx="115" ry="22"/>
+    <ellipse cx="340" cy="400" rx="115" ry="22"/>
+    <ellipse cx="340" cy="500" rx="115" ry="22"/>
+  </g>
+  <g font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">
+    <text x="340" y="139">Consulter liste des projets</text>
+    <text x="340" y="219">Consulter détails du projet</text>
+    <text x="340" y="309">Créer un projet</text>
+    <text x="340" y="404">Modifier un projet</text>
+    <text x="340" y="504">Supprimer un projet</text>
+  </g>
+
+  <!-- Secondary / Validation UCs -->
+  <g fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4">
+    <ellipse cx="620" cy="135" rx="115" ry="20"/>
+    <ellipse cx="620" cy="215" rx="115" ry="20"/>
+    <ellipse cx="620" cy="295" rx="115" ry="20"/>
+    <ellipse cx="620" cy="370" rx="115" ry="20"/>
+    <ellipse cx="620" cy="440" rx="120" ry="20"/>
+    <ellipse cx="620" cy="515" rx="120" ry="20"/>
+  </g>
+  <g font-size="11" font-weight="600" fill="#312e81" text-anchor="middle">
+    <text x="620" y="139">Rechercher &amp; filtrer statut</text>
+    <text x="620" y="219">S'authentifier (RBAC)</text>
+    <text x="620" y="299">Vérifier unicité du nom</text>
+    <text x="620" y="374">Valider dates (fin &gt;= début)</text>
+    <text x="620" y="444">Cohérence échéances &amp; statut auto</text>
+    <text x="620" y="519">Vérifier 0 tâche associée</text>
+  </g>
+
+  <!-- Actor connections -->
+  <g stroke="#475569" stroke-width="1.4">
+    <line x1="115" y1="275" x2="225" y2="135"/>
+    <line x1="115" y1="285" x2="225" y2="215"/>
+    <line x1="115" y1="295" x2="225" y2="305"/>
+    <line x1="115" y1="305" x2="225" y2="400"/>
+    <line x1="115" y1="315" x2="225" y2="500"/>
+
+    <line x1="845" y1="172" x2="455" y2="135"/>
+    <line x1="845" y1="184" x2="455" y2="215"/>
+    <line x1="845" y1="378" x2="455" y2="145"/>
+    <line x1="845" y1="392" x2="455" y2="222"/>
+  </g>
+
+  <!-- Dashed includes/extends -->
+  <g stroke="#6366f1" stroke-width="1.2" stroke-dasharray="5,4">
+    <line x1="455" y1="135" x2="505" y2="135"/>
+    <line x1="455" y1="215" x2="505" y2="215"/>
+    <line x1="455" y1="305" x2="505" y2="295"/>
+    <line x1="455" y1="312" x2="505" y2="365"/>
+    <line x1="455" y1="400" x2="505" y2="375"/>
+    <line x1="455" y1="406" x2="500" y2="440"/>
+    <line x1="455" y1="500" x2="500" y2="515"/>
+  </g>
+  <text x="480" y="126" font-size="9.5" fill="#4f46e5" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+  <text x="480" y="206" font-size="9.5" fill="#4f46e5" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <text x="480" y="290" font-size="9.5" fill="#4f46e5" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <text x="478" y="432" font-size="9.5" fill="#4f46e5" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+  <text x="478" y="528" font-size="9.5" fill="#4f46e5" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+</svg>

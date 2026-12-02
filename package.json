@@ -1,0 +1,16 @@
+{
+  "name": "projectflow",
+  "version": "1.0.0",
+  "description": "ProjectFlow – Plateforme de gestion de projets et de tâches (MVP)",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "build:client": "npm run build --prefix client",
+    "test": "npm test --prefix server"
+  },
+  "keywords": ["project-management", "react", "express", "prisma", "sqlite"],
+  "author": "",
+  "license": "ISC"
+}

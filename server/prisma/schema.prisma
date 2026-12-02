@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int           @id @default(autoincrement())
+  fullName        String
+  email           String        @unique
+  password        String
+  role            String        @default("EMPLOYEE") // "ADMIN", "PROJECT_MANAGER", "EMPLOYEE"
+  isActive        Boolean       @default(true)
+  employeeProfile Employee?
+  projectsManaged Project[]     @relation("ProjectManager")
+  tasksAssigned   Task[]        @relation("UserTasks")
+  activityLogs    ActivityLog[] @relation("UserActivityLogs")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model Employee {
+  id             Int             @id @default(autoincrement())
+  userId         Int             @unique
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone          String?
+  jobTitle       String?
+  department     String?
+  hireDate       DateTime        @default(now())
+  projectMembers ProjectMember[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([department])
+}
+
+model Project {
+  id          Int             @id @default(autoincrement())
+  name        String          @unique
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  status      String          @default("NOT_STARTED") // "NOT_STARTED", "IN_PROGRESS", "COMPLETED"
+  createdById Int?
+  createdBy   User?           @relation("ProjectManager", fields: [createdById], references: [id], onDelete: SetNull)
+  members     ProjectMember[]
+  tasks       Task[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([status])
+  @@index([createdById])
+}
+
+model Task {
+  id           Int       @id @default(autoincrement())
+  title        String
+  description  String?
+  status       String    @default("NOT_STARTED") // "NOT_STARTED", "IN_PROGRESS", "COMPLETED"
+  priority     String    @default("MEDIUM") // "LOW", "MEDIUM", "HIGH"
+  dueDate      DateTime
+  completedAt  DateTime?
+  projectId    Int
+  project      Project   @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  assignedToId Int?
+  assignedTo   User?     @relation("UserTasks", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([projectId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([priority])
+  @@index([dueDate])
+}
+
+model ProjectMember {
+  id         Int      @id @default(autoincrement())
+  projectId  Int
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  employeeId Int
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  joinedAt   DateTime @default(now())
+
+  @@unique([projectId, employeeId])
+  @@index([projectId])
+  @@index([employeeId])
+}
+
+model ActivityLog {
+  id          Int      @id @default(autoincrement())
+  actorId     Int?
+  actor       User?    @relation("UserActivityLogs", fields: [actorId], references: [id], onDelete: SetNull)
+  actorName   String?
+  action      String   // "CREATE", "UPDATE", "DELETE", "LOGIN", "LOGOUT", "ASSIGN", "STATUS_CHANGE"
+  entityType  String   // "USER", "EMPLOYEE", "PROJECT", "TASK", "AUTH"
+  entityId    Int?
+  projectId   Int?
+  description String
+  oldValues   String?
+  newValues   String?
+  createdAt   DateTime @default(now())
+
+  @@index([actorId])
+  @@index([action])
+  @@index([entityType])
+  @@index([entityId])
+  @@index([projectId])
+  @@index([createdAt])
+}
