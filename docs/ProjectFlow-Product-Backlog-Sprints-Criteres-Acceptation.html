@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>ProjectFlow – Product Backlog, Planification des Sprints et Critères d'Acceptation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+      @bottom-left {
+        content: "ProjectFlow – ISSAT Kasserine (3 GLSI)";
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+
+    @page :first {
+      @bottom-right { content: normal; }
+      @bottom-left { content: normal; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+      font-size: 10pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    .cover {
+      page-break-after: always;
+      height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18mm 18mm;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%, #f8fafc 100%);
+    }
+
+    .cover-top {
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 12px;
+    }
+
+    .cover-inst {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .cover-meta-line {
+      font-size: 9.5pt;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .cover-center {
+      margin: 12mm 0;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 9pt;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin: 0 0 12px 0;
+    }
+
+    .cover-subtitle {
+      font-size: 12pt;
+      color: #475569;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .cover-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 24px;
+    }
+
+    .cover-box p {
+      margin: 4px 0;
+      font-size: 9.5pt;
+      color: #334155;
+    }
+
+    .cover-footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5pt;
+      color: #475569;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin: 22px 0 12px 0;
+      page-break-after: avoid;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 16px 0 8px 0;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1e40af;
+      margin: 12px 0 6px 0;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 6px 0 10px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 8.8pt;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: left;
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    td {
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-high { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-med  { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-low  { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .badge-done { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge-todo { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    .sprint-card, .ac-card, .dod-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0 14px 0;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .sprint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sprint-title {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 0;
+      flex: 1;
+    }
+
+    .sprint-meta {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ac-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .gherkin {
+      margin: 4px 0;
+      font-size: 9pt;
+      color: #334155;
+    }
+
+    .gherkin strong {
+      color: #1d4ed8;
+    }
+
+    .summary-strip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 8.5pt;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="cover-top">
+      <div class="cover-inst">Institut Supérieur des Sciences Appliquées et de Technologie de Kasserine (ISSAT Kasserine)</div>
+      <div class="cover-meta-line">Filière : 3ème année Génie Logiciel et Systèmes d'Information (3 GLSI) &nbsp;|&nbsp; Matière : TP Software Development</div>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-badge">Espace de dépôt : Sprint, backlog et critères d'acceptation</div>
+      <h1 class="cover-title" style="border:none; padding:0; color:#0f172a;">ProjectFlow – Product Backlog, Planification des Sprints et Critères d'Acceptation</h1>
+      <p class="cover-subtitle">
+        Dossier Agile complet établi d'après l'analyse réelle de l'application <strong>ProjectFlow</strong> (architecture frontend, API backend, base de données relationnelle, sécurité RBAC, journal d'activité et tests).
+      </p>
+
+      <div class="cover-box">
+        <p><strong>Application analysée :</strong> ProjectFlow – Plateforme de gestion de projets et de tâches</p>
+        <p><strong>Technologies :</strong> React 19, Vite, Tailwind CSS v4 &nbsp;|&nbsp; Node.js, Express, Prisma ORM, SQLite</p>
+        <p><strong>Acteurs :</strong> Administrateur (<code>ADMIN</code>), Chef de projet (<code>PROJECT_MANAGER</code>), Employé (<code>EMPLOYEE</code>)</p>
+        <p><strong>Périmètre livré :</strong> 16 / 18 User Stories implémentées (72 / 80 Story Points) &nbsp;|&nbsp; 16 / 16 tests automatisés réussis</p>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span><strong>Document académique</strong> – Méthodologie Agile / Scrum</span>
+      <span><strong>Année universitaire :</strong> 2026</span>
+    </div>
+  </div>
+
+  <h1>1. Présentation du projet</h1>
+
+  <h2>1.1 Nom du projet</h2>
+  <p><strong>ProjectFlow – Plateforme de gestion de projets et de tâches</strong>.</p>
+
+  <h2>1.2 Description et objectif</h2>
+  <p>
+    <strong>ProjectFlow</strong> est une application web full-stack conçue pour centraliser la gestion des projets, des tâches et des équipes au sein d'une entreprise informatique. L'architecture repose sur un client <strong>React 19 + Vite + Tailwind CSS v4</strong> dialoguant avec une API REST <strong>Node.js + Express</strong> connectée à une base de données relationnelle <strong>SQLite</strong> via <strong>Prisma ORM</strong>.
+  </p>
+  <p>
+    L'objectif est de fournir aux responsables et collaborateurs un outil unique permettant de planifier les projets, répartir les tâches, contrôler le respect des règles métier, suivre la progression en temps réel et tracer automatiquement toutes les actions importantes.
+  </p>
+
+  <h2>1.3 Problématique</h2>
+  <p>
+    Avant la mise en place de ProjectFlow, le suivi des projets souffrait d'une dispersion des informations entre différents supports. Cette organisation engendrait plusieurs difficultés :
+  </p>
+  <ul>
+    <li>Manque de visibilité immédiate sur l'avancement global des projets et les tâches en retard.</li>
+    <li>Difficulté d'affectation et de suivi de la charge réelle de chaque employé.</li>
+    <li>Risque d'incohérences (dates d'échéance hors calendrier, suppression de projets actifs ou d'employés encore mobilisés sur des tâches en cours).</li>
+    <li>Absence de séparation stricte des droits entre l'administration système, le pilotage de projet et l'exécution des tâches.</li>
+  </ul>
+
+  <h2>1.4 Utilisateurs concernés</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Acteur</th>
+        <th style="width:18%;">Rôle système</th>
+        <th>Périmètre réel et permissions vérifiées</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Administrateur</strong></td>
+        <td><code>ADMIN</code></td>
+        <td>Se connecte/déconnecte ; gère les comptes utilisateurs et les rôles ; active/désactive les comptes ; gère les fiches employés (ajout, édition, suppression si aucune tâche <code>IN_PROGRESS</code>) ; consulte tous les projets, les tâches en lecture seule, les statistiques globales et l'historique complet d'activité.</td>
+      </tr>
+      <tr>
+        <td><strong>Chef de projet</strong></td>
+        <td><code>PROJECT_MANAGER</code></td>
+        <td>Crée, consulte, modifie et supprime (si 0 tâche) ses propres projets ; gère les membres participants (<code>ProjectMember</code>) ; crée, modifie, assigne, priorise et supprime les tâches de ses projets ; filtre/trie les tâches et suit l'avancement et l'historique de ses projets.</td>
+      </tr>
+      <tr>
+        <td><strong>Employé</strong></td>
+        <td><code>EMPLOYEE</code></td>
+        <td>Se connecte/déconnecte ; consulte uniquement les projets auxquels il participe ; consulte ses tâches assignées et leurs détails ; modifie exclusivement le statut de ses propres tâches (<code>NOT_STARTED</code>, <code>IN_PROGRESS</code>, <code>COMPLETED</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.5 Principales fonctionnalités réellement implémentées</h2>
+  <ul>
+    <li><strong>Authentification &amp; Paramètres (<code>Login.jsx</code>, <code>Settings.jsx</code>) :</strong> hachage <code>bcryptjs</code>, JWT + cookie <code>httpOnly</code>, blocage des comptes inactifs, modification du profil et du mot de passe.</li>
+    <li><strong>Administration Utilisateurs &amp; Employés (<code>Users.jsx</code>, <code>Employees.jsx</code>) :</strong> CRUD complet, gestion des rôles, activation/désactivation, vue détaillée des tâches par employé, règle stricte bloquant la suppression d'un employé ayant des tâches en cours.</li>
+    <li><strong>Gestion des Projets (<code>Projects.jsx</code>, <code>ProjectDetails.jsx</code>) :</strong> CRUD contrôlé, unicité du nom, validation des dates, membres <code>ProjectMember</code>, barre de progression % et calcul automatique du statut.</li>
+    <li><strong>Gestion des Tâches (<code>Tasks.jsx</code>) :</strong> vues Liste et Kanban, assignation optionnelle à un employé actif, priorités (<code>LOW</code>, <code>MEDIUM</code>, <code>HIGH</code>), validation de la date d'échéance dans la période du projet, recherche par titre, filtres combinables et tri.</li>
+    <li><strong>Tableau de bord &amp; Statistiques (<code>Dashboard.jsx</code>, <code>Statistics.jsx</code>) :</strong> KPIs temps réel extraits de SQLite, graphiques SVG et charge de travail par employé.</li>
+    <li><strong>Journal d'activité automatique (<code>ActivityLogs.jsx</code>) :</strong> audit immuable enregistrant automatiquement les actions métier et d'authentification sans jamais exposer de mots de passe ni de secrets.</li>
+    <li><strong>Fonctionnalités prévues non encore développées :</strong> export PDF/CSV des rapports et notifications en temps réel / email (identifiées dans le Product Backlog au statut <em>À faire</em>).</li>
+  </ul>
+
+  <div class="page-break"></div>
+  <h1>2. Product Backlog</h1>
+
+  <div class="summary-strip">
+    Total : 18 User Stories (80 Story Points) &nbsp;|&nbsp; Réalisées et testées : 16 US (72 pts) &nbsp;|&nbsp; Prévues hors périmètre actuel : 2 US (8 pts)
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%;">ID</th>
+        <th style="width:31%;">User Story</th>
+        <th style="width:34%;">Description</th>
+        <th style="width:10%;">Priorité</th>
+        <th style="width:7%;">Pts</th>
+        <th style="width:11%;">Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>US-01</strong></td>
+        <td>En tant qu'utilisateur, je veux m'authentifier par email et mot de passe afin d'accéder à mon espace selon mon rôle.</td>
+        <td>Vérification <code>bcryptjs</code>, JWT + cookie <code>httpOnly</code>, contrôle <code>isActive</code>.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-02</strong></td>
+        <td>En tant qu'utilisateur connecté, je veux me déconnecter et modifier mon profil ou mot de passe afin de sécuriser mon compte.</td>
+        <td>Déconnexion avec effacement du cookie et page <code>Settings.jsx</code> connectée à <code>/api/auth/profile</code> et <code>/password</code>.</td>
+        <td><span class="badge badge-med">Moyenne</span></td>
+        <td>3</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-03</strong></td>
+        <td>En tant que système, je veux vérifier les permissions sur chaque route API afin d'empêcher tout accès non autorisé.</td>
+        <td>Middlewares <code>authenticate</code> et <code>authorizeRoles</code> sur l'ensemble des contrôleurs backend.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-04</strong></td>
+        <td>En tant qu'administrateur, je veux gérer les comptes utilisateurs, rôles et activations afin de contrôler les accès.</td>
+        <td>CRUD <code>/api/users</code>, changement de rôle, bascule actif/désactivé et protection contre l'auto-blocage.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-05</strong></td>
+        <td>En tant qu'administrateur, je veux gérer les fiches employés afin de maintenir le référentiel des équipes.</td>
+        <td>CRUD <code>Employee</code> (1:1 avec <code>User</code>), blocage de suppression si l'employé a des tâches <code>IN_PROGRESS</code>.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-06</strong></td>
+        <td>En tant qu'administrateur ou chef de projet, je veux consulter les employés et leurs tâches assignées afin de suivre la charge.</td>
+        <td>Annuaire filtrable par département/statut et modale détaillée des tâches assignées.</td>
+        <td><span class="badge badge-med">Moyenne</span></td>
+        <td>3</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-07</strong></td>
+        <td>En tant que chef de projet, je veux créer, modifier et supprimer mes projets afin d'organiser le travail de mon équipe.</td>
+        <td>Nom unique, dates cohérentes, membres <code>ProjectMember</code> et suppression interdite si tâches &gt; 0.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-08</strong></td>
+        <td>En tant qu'acteur authentifié, je veux consulter la liste et les détails des projets autorisés afin de suivre leur avancement.</td>
+        <td>Filtrage par rôle, recherche/statut et vue <code>ProjectDetails.jsx</code> avec progression % et tâches.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-09</strong></td>
+        <td>En tant que chef de projet, je veux que le statut d'un projet soit calculé automatiquement afin d'éviter toute saisie incohérente.</td>
+        <td>Règle : <code>NOT_STARTED</code> (vide ou 0 tâche démarrée), <code>IN_PROGRESS</code>, <code>COMPLETED</code> (toutes terminées).</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>3</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-10</strong></td>
+        <td>En tant que chef de projet, je veux créer, modifier, prioriser et supprimer des tâches dans mes projets afin de planifier les livrables.</td>
+        <td>Rattachement obligatoire à 1 projet, priorités <code>LOW/MEDIUM/HIGH</code>, validation de <code>dueDate</code>.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-11</strong></td>
+        <td>En tant que chef de projet, je veux assigner optionnellement une tâche à un employé actif afin de répartir les responsabilités.</td>
+        <td>0 ou 1 employé actif existant, rejet des inexistants, ajout automatique dans <code>ProjectMember</code>.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-12</strong></td>
+        <td>En tant qu'employé, je veux consulter mes tâches et modifier uniquement leur statut afin de signaler mon avancement.</td>
+        <td>Accès restreint aux tâches assignées, modification autorisée sur <code>status</code> seul, blocage sur le reste.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-13</strong></td>
+        <td>En tant qu'utilisateur, je veux rechercher, filtrer et trier les tâches afin d'accéder rapidement aux priorités.</td>
+        <td>Recherche titre, filtres projet/employé/statut/priorité/échéance/retard, tri et vues Liste / Kanban.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-14</strong></td>
+        <td>En tant qu'utilisateur, je veux consulter un tableau de bord analytique temps réel afin de suivre les indicateurs clés.</td>
+        <td>KPIs projets/tâches/retards, graphiques SVG et charge employés calculés depuis SQLite selon le rôle.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-15</strong></td>
+        <td>En tant qu'utilisateur autorisé, je veux consulter l'historique automatique des activités afin d'assurer la traçabilité.</td>
+        <td>Table <code>ActivityLog</code> alimentée en transaction (sans secrets) et page lecture seule filtrable.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>5</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-16</strong></td>
+        <td>En tant qu'équipe technique, je veux disposer de tests unitaires et d'intégration automatisés afin de garantir la qualité.</td>
+        <td>Suite <code>node --test</code> (16 tests) vérifiant règles métier, RBAC, API REST et journalisation.</td>
+        <td><span class="badge badge-high">Haute</span></td>
+        <td>3</td>
+        <td><span class="badge badge-done">Terminée</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-17</strong></td>
+        <td>En tant que chef de projet ou administrateur, je veux exporter les statistiques et tâches en PDF/CSV afin de les diffuser.</td>
+        <td>Boutons d'exportation dans les vues Statistiques et Détails projet.</td>
+        <td><span class="badge badge-low">Basse</span></td>
+        <td>3</td>
+        <td><span class="badge badge-todo">À faire</span></td>
+      </tr>
+      <tr>
+        <td><strong>US-18</strong></td>
+        <td>En tant qu'employé, je veux recevoir des notifications en temps réel lors d'une assignation afin de réagir rapidement.</td>
+        <td>Système de notifications WebSocket / email lors d'une assignation ou échéance proche.</td>
+        <td><span class="badge badge-low">Basse</span></td>
+        <td>5</td>
+        <td><span class="badge badge-todo">À faire</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h1>3. Organisation des Sprints</h1>
+
+  <div class="sprint-card">
+    <div class="sprint-header">
+      <div class="sprint-title">Sprint 1 — Socle technique, Authentification et Contrôle d'Accès (RBAC)</div>
+      <div class="sprint-meta">Durée : 2 semaines &nbsp;|&nbsp; 13 pts &nbsp;|&nbsp; <span class="badge badge-done">Livré</span></div>
+    </div>
+    <p><strong>Objectif du Sprint :</strong> Mettre en place l'architecture React/Express/Prisma et sécuriser l'accès des trois acteurs.</p>
+    <p><strong>User Stories sélectionnées :</strong> <code>US-01</code>, <code>US-02</code>, <code>US-03</code></p>
+    <p><strong>Tâches à réaliser :</strong></p>
+    <ul>
+      <li>Configurer le serveur Express, CORS, variables d'environnement et client Vite + Tailwind CSS v4.</li>
+      <li>Définir le modèle <code>User</code> et le hachage <code>bcryptjs</code> + jetons JWT avec cookie <code>httpOnly</code>.</li>
+      <li>Implémenter <code>/api/auth/login</code>, <code>me</code>, <code>logout</code>, <code>profile</code>, <code>password</code> et les middlewares <code>authenticate</code> / <code>authorizeRoles</code>.</li>
+      <li>Développer <code>Login.jsx</code>, <code>AuthContext.jsx</code>, <code>Settings.jsx</code> et la navigation protégée par rôle.</li>
+    </ul>
+    <p><strong>Résultats attendus :</strong> Connexion sécurisée fonctionnelle, persistance de session et protection serveur de chaque route privée.</p>
+  </div>
+
+  <div class="sprint-card">
+    <div class="sprint-header">
+      <div class="sprint-title">Sprint 2 — Gestion des Utilisateurs et des Employés</div>
+      <div class="sprint-meta">Durée : 2 semaines &nbsp;|&nbsp; 13 pts &nbsp;|&nbsp; <span class="badge badge-done">Livré</span></div>
+    </div>
+    <p><strong>Objectif du Sprint :</strong> Permettre à l'Administrateur de gérer les comptes, les rôles et l'annuaire des employés.</p>
+    <p><strong>User Stories sélectionnées :</strong> <code>US-04</code>, <code>US-05</code>, <code>US-06</code></p>
+    <p><strong>Tâches à réaliser :</strong></p>
+    <ul>
+      <li>Ajouter le modèle <code>Employee</code> (relation 1:1 avec <code>User</code>) et le champ <code>isActive</code> via migration Prisma.</li>
+      <li>Implémenter <code>userController.js</code> et <code>employeeController.js</code> (avec blocage de suppression si tâches <code>IN_PROGRESS</code>).</li>
+      <li>Développer <code>Users.jsx</code>, <code>Employees.jsx</code>, <code>UserModal.jsx</code>, <code>EmployeeModal.jsx</code> et <code>EmployeeDetailsModal.jsx</code>.</li>
+    </ul>
+    <p><strong>Résultats attendus :</strong> Gestion complète des utilisateurs/rôles et fiches employés avec consultation de charge et règles de sécurité.</p>
+  </div>
+
+  <div class="sprint-card">
+    <div class="sprint-header">
+      <div class="sprint-title">Sprint 3 — Gestion des Projets, Membres et Détails Projet</div>
+      <div class="sprint-meta">Durée : 2 semaines &nbsp;|&nbsp; 13 pts &nbsp;|&nbsp; <span class="badge badge-done">Livré</span></div>
+    </div>
+    <p><strong>Objectif du Sprint :</strong> Réaliser le cycle complet des projets, la participation des membres et la vue détaillée d'avancement.</p>
+    <p><strong>User Stories sélectionnées :</strong> <code>US-07</code>, <code>US-08</code>, <code>US-09</code></p>
+    <p><strong>Tâches à réaliser :</strong></p>
+    <ul>
+      <li>Modéliser la table de jonction <code>ProjectMember</code> avec contrainte unique <code>(projectId, employeeId)</code>.</li>
+      <li>Implémenter <code>projectController.js</code> (unicité nom, validation des dates, contrôle propriétaire et règle 0 tâche à la suppression).</li>
+      <li>Implémenter le calcul automatique du statut projet dans <code>projectStatusService.js</code>.</li>
+      <li>Développer <code>Projects.jsx</code>, <code>ProjectDetails.jsx</code>, <code>ProjectModal.jsx</code> et <code>DeleteConfirmModal.jsx</code>.</li>
+    </ul>
+    <p><strong>Résultats attendus :</strong> CRUD projets fiable, vue détaillée complète avec progression % et statut calculé automatiquement.</p>
+  </div>
+
+  <div class="sprint-card">
+    <div class="sprint-header">
+      <div class="sprint-title">Sprint 4 — Gestion des Tâches et Assignation aux Employés</div>
+      <div class="sprint-meta">Durée : 2 semaines &nbsp;|&nbsp; 15 pts &nbsp;|&nbsp; <span class="badge badge-done">Livré</span></div>
+    </div>
+    <p><strong>Objectif du Sprint :</strong> Mettre en œuvre le module complet de tâches, priorisation et assignation avec recalcul automatique du projet.</p>
+    <p><strong>User Stories sélectionnées :</strong> <code>US-10</code>, <code>US-11</code>, <code>US-12</code></p>
+    <p><strong>Tâches à réaliser :</strong></p>
+    <ul>
+      <li>Compléter le modèle <code>Task</code> (<code>priority</code>, <code>dueDate</code>, <code>completedAt</code>) via migration Prisma sans perte de données.</li>
+      <li>Implémenter <code>taskController.js</code> (CRUD, <code>PATCH /status</code>, <code>PATCH /assign</code>, <code>PATCH /priority</code>).</li>
+      <li>Valider les échéances dans la période du projet et synchroniser les membres dans <code>ProjectMember</code>.</li>
+      <li>Développer <code>Tasks.jsx</code>, <code>TaskModal.jsx</code> et <code>TaskDetailsModal.jsx</code> avec mise à jour de statut pour l'employé.</li>
+    </ul>
+    <p><strong>Résultats attendus :</strong> Gestion complète des tâches, permissions employé strictes et mise à jour transactionnelle des projets.</p>
+  </div>
+
+  <div class="sprint-card">
+    <div class="sprint-header">
+      <div class="sprint-title">Sprint 5 — Recherche/Filtres, Tableau de Bord Analytique, Audit et Tests</div>
+      <div class="sprint-meta">Durée : 2 semaines &nbsp;|&nbsp; 18 pts &nbsp;|&nbsp; <span class="badge badge-done">Livré</span></div>
+    </div>
+    <p><strong>Objectif du Sprint :</strong> Finaliser l'ergonomie analytique, les filtres avancés, l'historique automatique d'activité et les tests.</p>
+    <p><strong>User Stories sélectionnées :</strong> <code>US-13</code>, <code>US-14</code>, <code>US-15</code>, <code>US-16</code></p>
+    <p><strong>Tâches à réaliser :</strong></p>
+    <ul>
+      <li>Implémenter la recherche par titre, les filtres combinables, le tri et la vue Kanban dans <code>Tasks.jsx</code>.</li>
+      <li>Développer <code>statsService.js</code>, <code>Charts.jsx</code>, <code>Dashboard.jsx</code> et <code>Statistics.jsx</code> avec données réelles SQLite.</li>
+      <li>Créer <code>ActivityLog</code>, <code>activityLogService.js</code> (filtrage des secrets) et la page lecture seule <code>ActivityLogs.jsx</code>.</li>
+      <li>Rédiger et exécuter la suite de 16 tests automatisés (<code>npm test</code>) et valider le build frontend (<code>vite build</code>).</li>
+    </ul>
+    <p><strong>Résultats attendus :</strong> Pilotage temps réel complet, traçabilité immuable et 16/16 tests réussis.</p>
+  </div>
+
+  <div class="sprint-card">
+    <div class="sprint-header">
+      <div class="sprint-title">Sprint 6 (Prévisionnel) — Exportation et Notifications</div>
+      <div class="sprint-meta">Durée : 1 semaine &nbsp;|&nbsp; 8 pts &nbsp;|&nbsp; <span class="badge badge-todo">À faire</span></div>
+    </div>
+    <p><strong>Objectif du Sprint :</strong> Enrichir la plateforme par des fonctionnalités d'export et d'alertes non développées dans la version actuelle.</p>
+    <p><strong>User Stories sélectionnées :</strong> <code>US-17</code>, <code>US-18</code></p>
+    <p><strong>Tâches à réaliser :</strong> Génération d'exports PDF/CSV côté client/serveur et ajout de notifications en temps réel lors des assignations.</p>
+    <p><strong>Résultats attendus :</strong> Rapports téléchargeables et alertes instantanées pour les collaborateurs.</p>
+  </div>
+
+  <div class="page-break"></div>
+  <h1>4. Critères d'Acceptation</h1>
+
+  <div class="ac-card">
+    <div class="ac-title">US-01 — Authentification sécurisée</div>
+    <p class="gherkin"><strong>Étant donné que</strong> l'utilisateur possède un compte actif avec un mot de passe haché en base,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il soumet son email et son mot de passe valides via <code>POST /api/auth/login</code>,</p>
+    <p class="gherkin"><strong>Alors</strong> le serveur renvoie HTTP <code>200</code>, délivre un JWT et un cookie <code>httpOnly</code>, enregistre un log <code>LOGIN</code> et redirige vers son tableau de bord.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> le compte est désactivé (<code>isActive = false</code>) ou que le mot de passe est invalide,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il tente de se connecter,</p>
+    <p class="gherkin"><strong>Alors</strong> l'API refuse l'accès (HTTP <code>403</code> ou <code>401</code>) avec un message clair en français et aucun jeton n'est généré.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-03 — Contrôle d'accès par rôle (RBAC)</div>
+    <p class="gherkin"><strong>Étant donné que</strong> l'utilisateur est authentifié avec le rôle <code>EMPLOYEE</code> ou <code>ADMIN</code>,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il appelle une route réservée au Chef de projet (ex. <code>POST /api/projects</code> ou <code>POST /api/tasks</code>),</p>
+    <p class="gherkin"><strong>Alors</strong> le middleware <code>authorizeRoles</code> bloque la requête avec HTTP <code>403 Forbidden</code> sans altérer la base de données.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-04 — Gestion des utilisateurs et activation/désactivation (Administrateur)</div>
+    <p class="gherkin"><strong>Étant donné que</strong> l'Administrateur est connecté sur la page Utilisateurs,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il crée un compte, modifie un rôle ou désactive un autre utilisateur,</p>
+    <p class="gherkin"><strong>Alors</strong> le changement est enregistré dans <code>User</code>, tracé dans <code>ActivityLog</code> sans exposer de mot de passe, et un compte désactivé est immédiatement bloqué à la connexion.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> l'Administrateur tente de désactiver ou supprimer son propre compte,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il valide cette demande,</p>
+    <p class="gherkin"><strong>Alors</strong> l'API rejette l'opération avec HTTP <code>400</code>.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-05 — Gestion et protection de suppression des employés</div>
+    <p class="gherkin"><strong>Étant donné que</strong> un employé possède au moins une tâche au statut <code>IN_PROGRESS</code>,</p>
+    <p class="gherkin"><strong>Lorsque</strong> l'Administrateur demande la suppression de cet employé via <code>DELETE /api/employees/:id</code>,</p>
+    <p class="gherkin"><strong>Alors</strong> la suppression est refusée (HTTP <code>400</code>) avec le nombre exact de tâches en cours bloquantes.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> l'employé ne possède aucune tâche <code>IN_PROGRESS</code>,</p>
+    <p class="gherkin"><strong>Lorsque</strong> l'Administrateur confirme la suppression,</p>
+    <p class="gherkin"><strong>Alors</strong> l'employé est supprimé, l'historique des tâches et les entrées d'audit sont préservés, et une entrée <code>DELETE</code> est enregistrée.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-07 &amp; US-08 — CRUD Projets, unicité et règle de suppression</div>
+    <p class="gherkin"><strong>Étant donné que</strong> un Chef de projet crée un projet,</p>
+    <p class="gherkin"><strong>Lorsque</strong> le nom existe déjà (insensible à la casse) ou que <code>endDate &lt; startDate</code>,</p>
+    <p class="gherkin"><strong>Alors</strong> le serveur retourne HTTP <code>400</code> et n'enregistre aucun log de création erroné.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> un projet possède une ou plusieurs tâches associées,</p>
+    <p class="gherkin"><strong>Lorsque</strong> son Chef de projet tente de le supprimer,</p>
+    <p class="gherkin"><strong>Alors</strong> l'API refuse la suppression (HTTP <code>400</code>) ; la suppression réussit uniquement si le projet contient <code>0</code> tâche.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> un projet appartient à un autre Chef de projet,</p>
+    <p class="gherkin"><strong>Lorsque</strong> un second Chef de projet tente de le modifier ou supprimer,</p>
+    <p class="gherkin"><strong>Alors</strong> l'API renvoie HTTP <code>403 Forbidden</code>.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-09 — Automatisation du statut du projet</div>
+    <p class="gherkin"><strong>Étant donné que</strong> un projet ne contient aucune tâche ou que toutes ses tâches sont <code>NOT_STARTED</code>,</p>
+    <p class="gherkin"><strong>Lorsque</strong> le statut du projet est calculé,</p>
+    <p class="gherkin"><strong>Alors</strong> il vaut <code>NOT_STARTED</code> (jamais <code>COMPLETED</code> lorsqu'il est vide).</p>
+    <p class="gherkin"><strong>Étant donné que</strong> au moins une tâche est <code>IN_PROGRESS</code> (ou qu'il y a un mélange de statuts),</p>
+    <p class="gherkin"><strong>Lorsque</strong> une tâche est créée, modifiée ou supprimée,</p>
+    <p class="gherkin"><strong>Alors</strong> le statut du projet passe automatiquement à <code>IN_PROGRESS</code>, puis à <code>COMPLETED</code> dès que toutes ses tâches valent <code>COMPLETED</code>.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-10 &amp; US-11 — Gestion des tâches, dates et assignation optionnelle</div>
+    <p class="gherkin"><strong>Étant donné que</strong> un Chef de projet crée ou modifie une tâche,</p>
+    <p class="gherkin"><strong>Lorsque</strong> la tâche n'a pas de projet valide, que <code>dueDate</code> sort de <code>[project.startDate, project.endDate]</code> ou que l'employé ciblé n'existe pas / est inactif,</p>
+    <p class="gherkin"><strong>Alors</strong> l'API rejette l'opération avec HTTP <code>400</code>.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> les champs sont valides (avec 0 ou 1 employé actif assigné),</p>
+    <p class="gherkin"><strong>Lorsque</strong> la tâche est enregistrée,</p>
+    <p class="gherkin"><strong>Alors</strong> elle est persistée en transaction, l'employé assigné est ajouté à <code>ProjectMember</code>, le statut du projet est recalculé et les logs <code>CREATE</code> / <code>ASSIGN</code> sont créés.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-12 — Mise à jour du statut par l'Employé</div>
+    <p class="gherkin"><strong>Étant donné que</strong> un Employé est connecté et consulte sa tâche assignée,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il modifie son statut (<code>NOT_STARTED</code>, <code>IN_PROGRESS</code>, <code>COMPLETED</code>),</p>
+    <p class="gherkin"><strong>Alors</strong> le statut est mis à jour, le statut du projet parent est recalculé et un log <code>STATUS_CHANGE</code> est créé.</p>
+    <p class="gherkin"><strong>Étant donné que</strong> cet Employé tente de modifier la priorité, le titre, l'assignation ou la tâche d'un autre collaborateur,</p>
+    <p class="gherkin"><strong>Alors</strong> le serveur rejette la requête avec HTTP <code>403 Forbidden</code>.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-13 — Recherche, filtres et tri des tâches</div>
+    <p class="gherkin"><strong>Étant donné que</strong> l'utilisateur se trouve sur la page Tâches,</p>
+    <p class="gherkin"><strong>Lorsque</strong> il saisit un titre, sélectionne un ou plusieurs filtres (projet, employé, statut, priorité, échéance, retard) ou change le tri,</p>
+    <p class="gherkin"><strong>Alors</strong> les vues Tableau et Kanban affichent les tâches filtrées en temps réel et le bouton « Réinitialiser » rétablit l'affichage complet.</p>
+  </div>
+
+  <div class="ac-card">
+    <div class="ac-title">US-14 &amp; US-15 — Statistiques temps réel et historique d'activité</div>
+    <p class="gherkin"><strong>Étant donné que</strong> l'utilisateur ouvre le Tableau de bord, les Statistiques ou l'Historique,</p>
+    <p class="gherkin"><strong>Lorsque</strong> les données sont récupérées depuis <code>/api/stats/dashboard</code> et <code>/api/activity-logs</code>,</p>
+    <p class="gherkin"><strong>Alors</strong> les compteurs et journaux affichés correspondent aux données réelles de SQLite autorisées pour son rôle, sans fuite de secrets ni possibilité de modifier/supprimer un log.</p>
+  </div>
+
+  <div class="page-break"></div>
+  <h1>5. Definition of Done (DoD)</h1>
+  <p>
+    Dans le cadre de ProjectFlow, une tâche ou User Story est déclarée <strong>Terminée (Done)</strong> uniquement si l'ensemble des critères ci-dessous est validé :
+  </p>
+
+  <div class="dod-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%;">Critère de validation</th>
+          <th>Exigences vérifiables</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Fonctionnalité développée</strong></td>
+          <td>Implémentation complète côté backend (route, contrôleur, service, règles Prisma) et côté frontend (composant/page relié à l'API réelle), sans données fictives.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Tests effectués</strong></td>
+          <td>Tests unitaires et d'intégration exécutés avec <code>npm test</code> sans échec (<code>16/16</code> tests passants couvrant RBAC, règles métier, calcul de statut et journalisation).</td>
+        </tr>
+        <tr>
+          <td><strong>3. Absence d'erreurs bloquantes</strong></td>
+          <td>Aucune erreur serveur non interceptée (HTTP 500), gestion propre des statuts HTTP (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>) et build frontend validé sans erreur (<code>npm run build:client</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>4. Interface fonctionnelle</strong></td>
+          <td>Interface entièrement en français, cohérente, responsive (desktop, tablette, mobile) avec états de chargement, messages d'erreur clairs et notifications de confirmation.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Données correctement enregistrées</strong></td>
+          <td>Persistance atomique dans SQLite via Prisma (<code>$transaction</code>) et création automatique d'une entrée dans <code>ActivityLog</code> sans jamais enregistrer de mots de passe ou jetons.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Fonctionnalité validée</strong></td>
+          <td>Vérification de bout en bout pour les rôles concernés (<code>ADMIN</code>, <code>PROJECT_MANAGER</code>, <code>EMPLOYEE</code>) avec respect strict des contraintes métier.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h1>6. Conclusion</h1>
+  <p>
+    Le projet <strong>ProjectFlow</strong> dispose d'une architecture claire, sécurisée et cohérente avec les objectifs pédagogiques de la filière <strong>3 GLSI</strong>. L'analyse du code existant confirme que l'ensemble des modules fondamentaux — authentification JWT/bcrypt, contrôle d'accès par rôle, gestion des utilisateurs et employés, gestion des projets avec calcul automatique de statut, gestion des tâches avec filtres avancés, tableau de bord dynamique et journal d'audit automatique — sont pleinement fonctionnels et validés par des tests automatisés.
+  </p>
+  <p>
+    La traçabilité établie entre le <strong>Product Backlog</strong>, les <strong>5 Sprints réalisés</strong>, les <strong>critères d'acceptation</strong> et la <strong>Definition of Done</strong> garantit la qualité logicielle de l'application tout en ouvrant la voie à un Sprint 6 d'amélioration continue (exportation de rapports et notifications temps réel).
+  </p>
+
+</body>
+</html>

@@ -56,9 +56,9 @@ ProjectFlow/
 
 | Rôle | Nom | Email | Mot de passe | Périmètre principal |
 | :--- | :--- | :--- | :--- | :--- |
-| **Administrateur** | Sophie Martin | `admin@projectflow.com` | `Admin123!` | Gestion des employés, gestion des comptes & rôles, consultation des projets/tâches et statistiques globales. |
-| **Chef de projet** | Alexandre Dubois | `chef@projectflow.com` | `Chef123!` | Création/modification/suppression de projets (si vides), gestion des tâches, assignation, priorités, filtres et suivi. |
-| **Employé** | Camille Bernard | `employe@projectflow.com` | `Employe123!` | Consultation des projets auxquels il participe, consultation et mise à jour du statut de ses tâches assignées. |
+| **Administrateur** | Eya Jmai | `admin@projectflow.com` | `Admin123!` | Gestion des employés, gestion des comptes & rôles, consultation des projets/tâches et statistiques globales. |
+| **Chef de projet** | Mariem Khouni | `chef@projectflow.com` | `Chef123!` | Création/modification/suppression de projets (si vides), gestion des tâches, assignation, priorités, filtres et suivi. |
+| **Employé** | Youssef Trabelsi | `employe@projectflow.com` | `Employe123!` | Consultation des projets auxquels il participe, consultation et mise à jour du statut de ses tâches assignées. |
 
 Comptes employés supplémentaires initialisés par le seed : `lucas.moreau@projectflow.com` et `nadia.benali@projectflow.com` (mot de passe : `Employe123!`).
 

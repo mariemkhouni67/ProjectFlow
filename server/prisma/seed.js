@@ -114,21 +114,21 @@ async function main() {
   const admin = await ensureUserWithProfile({
     email: 'admin@projectflow.com',
     passwordHash: adminHash,
-    fullName: 'Sophie Martin',
+    fullName: 'Eya Jmai',
     role: 'ADMIN',
   });
 
   const pm = await ensureUserWithProfile({
     email: 'chef@projectflow.com',
     passwordHash: pmHash,
-    fullName: 'Alexandre Dubois',
+    fullName: 'Mariem Khouni',
     role: 'PROJECT_MANAGER',
   });
 
   const emp1 = await ensureUserWithProfile({
     email: 'employe@projectflow.com',
     passwordHash: empHash,
-    fullName: 'Camille Bernard',
+    fullName: 'Youssef Trabelsi',
     role: 'EMPLOYEE',
     profile: {
       jobTitle: 'Développeur Full-Stack',
